@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emergency Borrow — CampusKart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316a34a'%3E%3Cpath d='M7 4h-2l-1 2v2h2l3 9h12l3-7h-15'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark"><i class="bi bi-bag-check-fill"></i></span>
+        Campus<span class="brand-accent">Kart</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-product.html">Sell / Rent</a></li>
+          <li class="nav-item"><a class="nav-link" href="emergency.html">Emergency</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-primary">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="py-5">
+      <div class="container">
+        <div class="emergency-banner fade-up">
+          <div class="em-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div>
+            <h2>Emergency borrow</h2>
+            <p>Mid-exam crisis? Caught in the rain? Post a quick request — nearby students get notified and can help in minutes.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Form -->
+          <div class="col-lg-5">
+            <div class="detail-card sticky-lg-top" style="top:90px;">
+              <h4 class="mb-1">Need something now?</h4>
+              <p class="text-muted-2 small mb-4">Post a request — it's visible only to verified students near you.</p>
+
+              <form id="emergency-form" class="needs-validation" novalidate>
+                <div class="mb-3">
+                  <label class="form-label" for="em-item">What do you need?</label>
+                  <input type="text" id="em-item" class="form-control" placeholder="e.g. Type-C laptop charger, 65W" required minlength="3" />
+                  <div class="invalid-feedback">Please describe what you need.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="em-urgency">Urgency</label>
+                  <select id="em-urgency" class="form-select" required>
+                    <option value="">Choose urgency...</option>
+                    <option value="high">High — within 15 minutes</option>
+                    <option value="medium">Medium — within an hour</option>
+                    <option value="low">Low — sometime today</option>
+                  </select>
+                  <div class="invalid-feedback">Pick how urgent it is.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="em-location">Where are you?</label>
+                  <select id="em-location" class="form-select" required>
+                    <option value="">Choose your location...</option>
+                    <option>Main Library</option>
+                    <option>Auditorium A</option>
+                    <option>North Hostel</option>
+                    <option>South Hostel</option>
+                    <option>East Gate</option>
+                    <option>Engineering Block</option>
+                    <option>Science Block</option>
+                    <option>Cultural Center</option>
+                  </select>
+                  <div class="invalid-feedback">Pick a location so people nearby can help.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="em-note">Short note</label>
+                  <textarea id="em-note" class="form-control" rows="3" required minlength="10" placeholder="Quick context — e.g. mid exam, will return in 1 hour."></textarea>
+                  <div class="invalid-feedback">Add a short note (min 10 characters).</div>
+                </div>
+
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="em-return" required />
+                  <label class="form-check-label small" for="em-return">
+                    I'll return the item in the same condition.
+                  </label>
+                  <div class="invalid-feedback">Please agree to return the item.</div>
+                </div>
+
+                <button type="submit" class="btn btn-accent btn-lg w-100">
+                  <i class="bi bi-broadcast me-2"></i>Post emergency request
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Active requests -->
+          <div class="col-lg-7">
+            <div class="d-flex justify-content-between align-items-end mb-3">
+              <div>
+                <h4 class="mb-1">Active requests on campus</h4>
+                <p class="text-muted-2 small mb-0">Help a fellow student — it builds your good karma and your reputation.</p>
+              </div>
+              <span class="badge text-bg-light fs-6"><i class="bi bi-circle-fill text-success me-1" style="font-size:.5rem;"></i> Live</span>
+            </div>
+            <div class="row g-3" id="requests-list"></div>
+          </div>
+        </div>
+
+        <!-- How it works -->
+        <div class="row g-4 mt-5">
+          <div class="col-md-4 fade-up">
+            <div class="feature-card text-center h-100">
+              <div class="feature-icon mx-auto"><i class="bi bi-pencil-square"></i></div>
+              <h5>1. Post your request</h5>
+              <p>Describe what you need, where you are, and how urgent it is.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up delay-1">
+            <div class="feature-card text-center h-100">
+              <div class="feature-icon mx-auto"><i class="bi bi-broadcast"></i></div>
+              <h5>2. Nearby students see it</h5>
+              <p>Verified students near you get a notification and can offer help.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up delay-2">
+            <div class="feature-card text-center h-100">
+              <div class="feature-icon mx-auto"><i class="bi bi-handshake"></i></div>
+              <h5>3. Meet &amp; return</h5>
+              <p>Pick up the item, use it, and return it in the same condition.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 CampusKart. All rights reserved.</span>
+        <span>Made with ♥ on campus.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/src/script.js"></script>
+</body>
+</html>

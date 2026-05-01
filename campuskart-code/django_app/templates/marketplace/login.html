@@ -1,0 +1,76 @@
+{% extends "marketplace/base.html" %}
+
+{% block title %}Login — CampusKart{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="container">
+    <div class="row g-4 align-items-stretch justify-content-center">
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="auth-side h-100">
+          <div>
+            <span class="hero-badge bg-white" style="background:rgba(255,255,255,.18) !important;color:#fff;">
+              <i class="bi bi-shield-check"></i> Verified students only
+            </span>
+            <h3 class="mt-3">Welcome back to your campus marketplace.</h3>
+            <p>Pick up where you left off — your saved listings, messages, and trades are waiting.</p>
+            <ul class="auth-checks">
+              <li><i class="bi bi-check"></i> No bots, no scams — only your classmates</li>
+              <li><i class="bi bi-check"></i> Buy, sell, and rent in seconds</li>
+              <li><i class="bi bi-check"></i> Emergency borrow when you need it most</li>
+            </ul>
+          </div>
+          <p class="mb-0 small">© CampusKart 2026</p>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="auth-card">
+          <h2>Welcome back</h2>
+          <p class="auth-subtitle">Log in to your CampusKart account</p>
+
+          <form id="login-form" class="needs-validation" method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="login-email" class="form-label">University email</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="login-email" name="email" placeholder="you@university.edu" required />
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between">
+                <label for="login-password" class="form-label">Password</label>
+                <a href="#" class="small">Forgot?</a>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="login-password" name="password" placeholder="••••••••" minlength="6" required />
+                <div class="invalid-feedback">Password must be at least 6 characters.</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember" name="remember" />
+                <label class="form-check-label small" for="remember">Remember me</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg">Log in</button>
+
+            <div class="divider">or continue with</div>
+
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-outline-secondary flex-grow-1"><i class="bi bi-google"></i> Google</button>
+              <button type="button" class="btn btn-outline-secondary flex-grow-1"><i class="bi bi-apple"></i> Apple</button>
+            </div>
+
+            <p class="text-center text-muted-2 small mt-4 mb-0">
+              New here? <a href="{% url 'register' %}">Create an account</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

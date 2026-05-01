@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — CampusKart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316a34a'%3E%3Cpath d='M7 4h-2l-1 2v2h2l3 9h12l3-7h-15'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark"><i class="bi bi-bag-check-fill"></i></span>
+        Campus<span class="brand-accent">Kart</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-product.html">Sell / Rent</a></li>
+          <li class="nav-item"><a class="nav-link" href="emergency.html">Emergency</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-primary">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="auth-wrap">
+    <div class="container">
+      <div class="row g-4 align-items-stretch justify-content-center">
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="auth-side h-100">
+            <div>
+              <span class="hero-badge bg-white" style="background:rgba(255,255,255,.18) !important;color:#fff;">
+                <i class="bi bi-shield-check"></i> Verified students only
+              </span>
+              <h3 class="mt-3">Welcome back to your campus marketplace.</h3>
+              <p>Pick up where you left off — your saved listings, messages, and trades are waiting.</p>
+              <ul class="auth-checks">
+                <li><i class="bi bi-check"></i> No bots, no scams — only your classmates</li>
+                <li><i class="bi bi-check"></i> Buy, sell, and rent in seconds</li>
+                <li><i class="bi bi-check"></i> Emergency borrow when you need it most</li>
+              </ul>
+            </div>
+            <p class="mb-0 small">© CampusKart 2026</p>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="auth-card">
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Log in to your CampusKart account</p>
+
+            <form id="login-form" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="login-email" class="form-label">University email</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control" id="login-email" placeholder="you@university.edu" required />
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <div class="d-flex justify-content-between">
+                  <label for="login-password" class="form-label">Password</label>
+                  <a href="#" class="small">Forgot?</a>
+                </div>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                  <input type="password" class="form-control" id="login-password" placeholder="••••••••" minlength="6" required />
+                  <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="remember" />
+                  <label class="form-check-label small" for="remember">Remember me</label>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 btn-lg">Log in</button>
+
+              <div class="divider">or continue with</div>
+
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary flex-grow-1"><i class="bi bi-google"></i> Google</button>
+                <button type="button" class="btn btn-outline-secondary flex-grow-1"><i class="bi bi-apple"></i> Apple</button>
+              </div>
+
+              <p class="text-center text-muted-2 small mt-4 mb-0">
+                New here? <a href="register.html">Create an account</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 CampusKart. All rights reserved.</span>
+        <span>Made with ♥ on campus.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/src/script.js"></script>
+</body>
+</html>

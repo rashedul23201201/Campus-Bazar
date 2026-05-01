@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — CampusKart</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316a34a'%3E%3Cpath d='M7 4h-2l-1 2v2h2l3 9h12l3-7h-15'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark"><i class="bi bi-bag-check-fill"></i></span>
+        Campus<span class="brand-accent">Kart</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <i class="bi bi-list fs-3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Browse</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-product.html">Sell / Rent</a></li>
+          <li class="nav-item"><a class="nav-link" href="emergency.html">Emergency</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-primary">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <h1>Get in touch</h1>
+        <p>Questions, feedback, or partnership ideas — we'd love to hear from you.</p>
+      </div>
+    </header>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="d-grid gap-3">
+              <div class="dash-card">
+                <div class="dash-stat">
+                  <div class="icon"><i class="bi bi-envelope-fill"></i></div>
+                  <div>
+                    <p class="num h6 mb-1">Email us</p>
+                    <p class="label mb-0">hello@campuskart.app</p>
+                  </div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-stat">
+                  <div class="icon blue"><i class="bi bi-chat-dots-fill"></i></div>
+                  <div>
+                    <p class="num h6 mb-1">Live chat</p>
+                    <p class="label mb-0">Mon–Fri · 9am–9pm IST</p>
+                  </div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-stat">
+                  <div class="icon purple"><i class="bi bi-geo-alt-fill"></i></div>
+                  <div>
+                    <p class="num h6 mb-1">Campus office</p>
+                    <p class="label mb-0">Innovation Hub, Block C, Room 204</p>
+                  </div>
+                </div>
+              </div>
+              <div class="dash-card">
+                <div class="dash-stat">
+                  <div class="icon orange"><i class="bi bi-telephone-fill"></i></div>
+                  <div>
+                    <p class="num h6 mb-1">Phone</p>
+                    <p class="label mb-0">+91 80 4567 1234</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card" style="background:linear-gradient(135deg, var(--ck-primary-light), #ecfeff);border:none;">
+                <h6 class="mb-2"><i class="bi bi-info-circle text-success me-2"></i>Tip</h6>
+                <p class="small text-muted-2 mb-0">For listing or account help, your dashboard's Help button is the fastest path — we'll see your account context automatically.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="detail-card">
+              <h4 class="mb-1">Send us a message</h4>
+              <p class="text-muted-2 mb-4">We typically reply within 24 hours.</p>
+
+              <form id="contact-form" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="c-name">Your name</label>
+                    <input type="text" id="c-name" class="form-control" required minlength="2" />
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="c-email">Email</label>
+                    <input type="email" id="c-email" class="form-control" required placeholder="you@university.edu" />
+                    <div class="invalid-feedback">Enter a valid email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="c-subject">Subject</label>
+                    <select id="c-subject" class="form-select" required>
+                      <option value="">Choose a topic...</option>
+                      <option>General feedback</option>
+                      <option>Account issue</option>
+                      <option>Report a listing</option>
+                      <option>Partnership / Press</option>
+                      <option>Something else</option>
+                    </select>
+                    <div class="invalid-feedback">Pick a topic.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="c-message">Message</label>
+                    <textarea id="c-message" class="form-control" rows="6" required minlength="20" placeholder="Tell us what's on your mind..."></textarea>
+                    <div class="invalid-feedback">Message should be at least 20 characters.</div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-send me-2"></i>Send message
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 CampusKart. All rights reserved.</span>
+        <span>Made with ♥ on campus.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/src/script.js"></script>
+</body>
+</html>

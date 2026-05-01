@@ -1,0 +1,169 @@
+{% extends "marketplace/base.html" %}
+
+{% block title %}Add a Listing — CampusKart{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <h1>Post a new listing</h1>
+    <p>Share an item with your campus — sell it, rent it out, or both.</p>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="detail-card">
+          <form id="add-product-form" class="needs-validation" method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <h5 class="mb-3">1. What are you listing?</h5>
+
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" id="title" name="title" class="form-control" placeholder="e.g. Engineering Drawing Set (Complete)" required minlength="5" maxlength="80" />
+                <div class="invalid-feedback">Add a clear title (5-80 characters).</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="category" class="form-label">Category</label>
+                <select id="category" name="category" class="form-select" required>
+                  <option value="">Choose a category...</option>
+                  <option>Books &amp; Stationery</option>
+                  <option>Electronics</option>
+                  <option>Sports &amp; Outdoors</option>
+                  <option>Home &amp; Living</option>
+                  <option>Music</option>
+                  <option>Apparel</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback">Pick a category.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="condition" class="form-label">Condition</label>
+                <select id="condition" name="condition" class="form-select" required>
+                  <option value="">Choose condition...</option>
+                  <option>Brand new</option>
+                  <option>Like new</option>
+                  <option>Good — minor wear</option>
+                  <option>Fair — works as expected</option>
+                </select>
+                <div class="invalid-feedback">Pick a condition.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Listing type</label>
+                <div class="d-flex gap-2 flex-wrap">
+                  <div class="form-check border rounded p-3 flex-grow-1" style="min-width:180px;">
+                    <input class="form-check-input" type="radio" name="listing-type" id="lt-sell" value="sell" checked />
+                    <label class="form-check-label w-100" for="lt-sell">
+                      <strong>Sell</strong>
+                      <div class="small text-muted-2">Sell the item permanently</div>
+                    </label>
+                  </div>
+                  <div class="form-check border rounded p-3 flex-grow-1" style="min-width:180px;">
+                    <input class="form-check-input" type="radio" name="listing-type" id="lt-rent" value="rent" />
+                    <label class="form-check-label w-100" for="lt-rent">
+                      <strong>Rent out</strong>
+                      <div class="small text-muted-2">Rent by hour, day, or week</div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="price" class="form-label">Price (₹)</label>
+                <input type="number" id="price" name="price" class="form-control" min="1" step="1" placeholder="e.g. 1500" required />
+                <div class="invalid-feedback">Enter a price.</div>
+              </div>
+              <div class="col-md-6 d-none" id="rent-fields">
+                <label for="rent-unit" class="form-label">Rent per</label>
+                <select id="rent-unit" name="rent_unit" class="form-select">
+                  <option value="hour">Hour</option>
+                  <option value="day" selected>Day</option>
+                  <option value="week">Week</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <h5 class="mb-3">2. Describe it</h5>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea id="description" name="description" class="form-control" rows="5" required minlength="20" placeholder="Tell buyers about the condition, what's included, and why you're listing it."></textarea>
+              <div class="form-text">Be honest — it helps build trust with buyers.</div>
+              <div class="invalid-feedback">Description should be at least 20 characters.</div>
+            </div>
+
+            <hr class="my-4" />
+            <h5 class="mb-3">3. Upload a photo</h5>
+
+            <div class="mb-3">
+              <label for="product-image" class="form-label">Product image</label>
+              <input type="file" id="product-image" name="image" class="form-control" accept="image/*" required />
+              <div class="form-text">Use a clear, well-lit photo. PNG/JPG up to 5MB.</div>
+              <div class="invalid-feedback">A photo helps your listing sell faster.</div>
+            </div>
+            <div id="image-preview-wrap" class="mb-3 d-none">
+              <div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--ck-border);max-width:520px;">
+                <img id="image-preview" alt="Preview" style="width:100%;height:100%;object-fit:cover;" />
+              </div>
+            </div>
+
+            <hr class="my-4" />
+            <h5 class="mb-3">4. Where on campus?</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="location" class="form-label">Pickup location</label>
+                <select id="location" name="location" class="form-select" required>
+                  <option value="">Choose a campus spot...</option>
+                  <option>Main Library</option>
+                  <option>North Hostel</option>
+                  <option>South Hostel</option>
+                  <option>East Hostel</option>
+                  <option>West Hostel</option>
+                  <option>Engineering Block</option>
+                  <option>Science Block</option>
+                  <option>Cultural Center</option>
+                  <option>Main Gate</option>
+                </select>
+                <div class="invalid-feedback">Pick a meeting spot.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Contact (WhatsApp / Phone)</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="e.g. +91 98765 43210" required pattern="^[+\d\s\-()]{8,18}$" />
+                <div class="invalid-feedback">Enter a valid phone number.</div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-cloud-arrow-up me-2"></i>Publish listing
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="filter-card mb-4">
+          <h6 class="mb-3"><i class="bi bi-lightbulb text-warning me-2"></i>Tips for a great listing</h6>
+          <ul class="small text-muted-2 ps-3 mb-0">
+            <li class="mb-2">Use natural light and a clean background for photos.</li>
+            <li class="mb-2">Be honest about wear and tear.</li>
+            <li class="mb-2">Price within ±15% of similar campus listings.</li>
+            <li class="mb-0">Reply quickly — most trades happen in &lt; 24 hrs.</li>
+          </ul>
+        </div>
+        <div class="filter-card" style="background:linear-gradient(135deg, var(--ck-primary-light), #ecfeff);border:none;">
+          <h6 class="mb-2"><i class="bi bi-tree-fill text-success me-2"></i>You're helping the planet</h6>
+          <p class="small text-muted-2 mb-0">Every reused item keeps stuff out of landfill. Thanks for being part of CampusKart's sustainability mission.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

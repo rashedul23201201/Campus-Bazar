@@ -1,0 +1,96 @@
+{% extends "marketplace/base.html" %}
+
+{% block title %}Browse Listings — CampusKart{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="row align-items-end g-3">
+      <div class="col-md-6">
+        <h1>Browse listings</h1>
+        <p>Find what you need from verified students on your campus.</p>
+      </div>
+      <div class="col-md-6">
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+          <input type="search" id="search-input" class="form-control border-start-0 ps-0" placeholder="Search books, electronics, bikes..." />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="py-4">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Filters sidebar -->
+      <aside class="col-lg-3">
+        <div class="filter-card">
+          <h6>
+            <span><i class="bi bi-funnel me-2"></i>Filters</span>
+            <button id="clear-filters" class="btn btn-link p-0 small text-muted-2">Clear</button>
+          </h6>
+
+          <div class="filter-group">
+            <div class="filter-label">Listing type</div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="type-filter" id="type-all" value="all" checked />
+              <label class="form-check-label" for="type-all">All listings</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="type-filter" id="type-sell" value="sell" />
+              <label class="form-check-label" for="type-sell">For sale</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="type-filter" id="type-rent" value="rent" />
+              <label class="form-check-label" for="type-rent">For rent</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label">Category</div>
+            <select id="category-filter" class="form-select">
+              <option value="all">All categories</option>
+              <option>Books &amp; Stationery</option>
+              <option>Electronics</option>
+              <option>Sports &amp; Outdoors</option>
+              <option>Home &amp; Living</option>
+              <option>Music</option>
+              <option>Apparel</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label d-flex justify-content-between">
+              <span>Max price</span>
+              <span id="price-label" class="text-dark">Up to ₹50,000</span>
+            </div>
+            <input type="range" id="price-range" class="form-range" min="100" max="50000" step="100" value="50000" />
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label">Sort by</div>
+            <select id="sort-select" class="form-select">
+              <option value="recent">Recently posted</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Highest rated</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Grid -->
+      <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <p id="products-count" class="mb-0 text-muted-2">Loading...</p>
+          <a href="{% url 'add_product' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i> List something
+          </a>
+        </div>
+        <div class="row g-4" id="products-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

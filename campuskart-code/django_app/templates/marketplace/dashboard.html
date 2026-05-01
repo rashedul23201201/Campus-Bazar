@@ -1,0 +1,246 @@
+{% extends "marketplace/base.html" %}
+
+{% block title %}Dashboard — CampusKart{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="seller-avatar" style="width:64px;height:64px;font-size:1.5rem;">AS</div>
+        <div>
+          <h1 class="h3 mb-0">Hey, Aarav 👋</h1>
+          <p class="mb-0">
+            <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified student</span>
+            <span class="ms-2 small">aarav.s@iitb.ac.in · IIT Bombay</span>
+          </p>
+        </div>
+      </div>
+      <a href="{% url 'add_product' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Post a listing</a>
+    </div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="dash-card">
+          <div class="dash-stat">
+            <div class="icon"><i class="bi bi-bag-check"></i></div>
+            <div>
+              <p class="num">12</p>
+              <p class="label">Active listings</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="dash-card">
+          <div class="dash-stat">
+            <div class="icon orange"><i class="bi bi-cash-coin"></i></div>
+            <div>
+              <p class="num">₹14,820</p>
+              <p class="label">Earnings this term</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="dash-card">
+          <div class="dash-stat">
+            <div class="icon blue"><i class="bi bi-chat-left-text"></i></div>
+            <div>
+              <p class="num">8</p>
+              <p class="label">Unread messages</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="dash-card">
+          <div class="dash-stat">
+            <div class="icon purple"><i class="bi bi-star-fill"></i></div>
+            <div>
+              <p class="num">4.9</p>
+              <p class="label">Seller rating · 28 trades</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Listings table -->
+      <div class="col-lg-8">
+        <div class="dash-card p-0">
+          <div class="d-flex flex-wrap justify-content-between align-items-center px-4 pt-4 pb-3">
+            <h5 class="mb-0">My listings</h5>
+            <ul class="nav nav-pills small" role="tablist">
+              <li class="nav-item"><a class="nav-link active" href="#">All</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">For sale</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">For rent</a></li>
+            </ul>
+          </div>
+          <div class="table-responsive">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Type</th>
+                  <th>Price</th>
+                  <th>Views</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                      <img class="row-thumb" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=70" alt="" />
+                      <div>
+                        <strong>OS — Galvin (10th Ed.)</strong>
+                        <div class="small text-muted-2">Books · Library</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="text-muted-2">Sale</span></td>
+                  <td>₹320</td>
+                  <td>184</td>
+                  <td><span class="status-pill status-active">Active</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                      <img class="row-thumb" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=200&q=70" alt="" />
+                      <div>
+                        <strong>Canon 200D Kit</strong>
+                        <div class="small text-muted-2">Electronics · Photography Club</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="text-muted-2">Rent</span></td>
+                  <td>₹250 / day</td>
+                  <td>421</td>
+                  <td><span class="status-pill status-active">Active</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                      <img class="row-thumb" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=200&q=70" alt="" />
+                      <div>
+                        <strong>Study Lamp</strong>
+                        <div class="small text-muted-2">Home · South Hostel</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="text-muted-2">Sale</span></td>
+                  <td>₹320</td>
+                  <td>92</td>
+                  <td><span class="status-pill status-pending">Pending pickup</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Edit</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                      <img class="row-thumb" src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=200&q=70" alt="" />
+                      <div>
+                        <strong>Sony WH-CH520</strong>
+                        <div class="small text-muted-2">Electronics · North Hostel</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="text-muted-2">Sale</span></td>
+                  <td>₹2,800</td>
+                  <td>356</td>
+                  <td><span class="status-pill status-sold">Sold</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary" disabled>Edit</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent activity -->
+        <div class="dash-card mt-4">
+          <h5 class="mb-3">Recent activity</h5>
+          <ul class="list-unstyled mb-0">
+            <li class="d-flex gap-3 py-2 border-bottom">
+              <div class="dash-stat" style="gap:.65rem;">
+                <div class="icon blue" style="width:36px;height:36px;font-size:.95rem;"><i class="bi bi-chat-left-text"></i></div>
+              </div>
+              <div class="flex-grow-1">
+                <strong>New message</strong> from Riya about "MacBook Air M1"
+                <div class="small text-muted-2">12 minutes ago</div>
+              </div>
+            </li>
+            <li class="d-flex gap-3 py-2 border-bottom">
+              <div class="dash-stat" style="gap:.65rem;">
+                <div class="icon" style="width:36px;height:36px;font-size:.95rem;"><i class="bi bi-cash-coin"></i></div>
+              </div>
+              <div class="flex-grow-1">
+                <strong>Sale completed</strong> — Sony WH-CH520 for ₹2,800
+                <div class="small text-muted-2">2 hours ago</div>
+              </div>
+            </li>
+            <li class="d-flex gap-3 py-2 border-bottom">
+              <div class="dash-stat" style="gap:.65rem;">
+                <div class="icon purple" style="width:36px;height:36px;font-size:.95rem;"><i class="bi bi-star-fill"></i></div>
+              </div>
+              <div class="flex-grow-1">
+                <strong>New review</strong> — "Smooth trade, headphones in great shape!"
+                <div class="small text-muted-2">Yesterday</div>
+              </div>
+            </li>
+            <li class="d-flex gap-3 py-2">
+              <div class="dash-stat" style="gap:.65rem;">
+                <div class="icon orange" style="width:36px;height:36px;font-size:.95rem;"><i class="bi bi-eye"></i></div>
+              </div>
+              <div class="flex-grow-1">
+                <strong>Listing trending</strong> — Canon 200D Kit got 87 new views
+                <div class="small text-muted-2">2 days ago</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Side -->
+      <div class="col-lg-4">
+        <div class="dash-card mb-4">
+          <h5 class="mb-3">Profile completeness</h5>
+          <div class="progress mb-2" style="height:10px;">
+            <div class="progress-bar bg-success" style="width:78%;"></div>
+          </div>
+          <p class="small text-muted-2 mb-3">78% complete — boost trust by adding a profile picture.</p>
+          <button class="btn btn-outline-primary w-100"><i class="bi bi-pencil me-2"></i>Edit profile</button>
+        </div>
+
+        <div class="dash-card mb-4">
+          <h5 class="mb-3">Sustainability impact</h5>
+          <div class="d-flex align-items-center gap-3">
+            <div class="seller-avatar" style="background:linear-gradient(135deg,#16a34a,#0d9488);">
+              <i class="bi bi-tree-fill"></i>
+            </div>
+            <div>
+              <strong class="d-block">28 items reused</strong>
+              <small class="text-muted-2">~ 42 kg of waste avoided this term</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card" style="background:linear-gradient(135deg, #fff7ed, #ffedd5);border:1px dashed #fdba74;">
+          <h5 class="mb-2 text-dark"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Need something fast?</h5>
+          <p class="small text-muted-2 mb-3">Post an emergency request and nearby students can help in minutes.</p>
+          <a href="{% url 'emergency' %}" class="btn btn-accent w-100">Open Emergency</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

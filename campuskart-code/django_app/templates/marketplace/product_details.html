@@ -1,0 +1,120 @@
+{% extends "marketplace/base.html" %}
+
+{% block title %}Product Details — CampusKart{% endblock %}
+
+{% block content %}
+<div id="product-detail-root">
+  <div class="container py-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products' %}">Browse</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="pd-title-crumb">Product</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <!-- Gallery -->
+      <div class="col-lg-7">
+        <div class="product-gallery">
+          <div class="main-image position-relative">
+            <span id="pd-type-badge" class="product-badge">For Sale</span>
+            <img id="pd-main-image" src="" alt="Product image" />
+          </div>
+          <div class="thumb-row">
+            <div class="pd-thumb thumb active"><img src="" alt="thumb 1" /></div>
+            <div class="pd-thumb thumb"><img src="" alt="thumb 2" /></div>
+            <div class="pd-thumb thumb"><img src="" alt="thumb 3" /></div>
+            <div class="pd-thumb thumb"><img src="" alt="thumb 4" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="col-lg-5">
+        <div class="detail-card mb-3">
+          <span class="badge bg-soft text-success mb-2" id="pd-category">Category</span>
+          <h1 id="pd-title" class="h3 mb-2">Product title</h1>
+          <div class="d-flex flex-wrap align-items-center gap-3 small text-muted-2 mb-3">
+            <span><i class="bi bi-geo-alt me-1"></i><span id="pd-location"></span></span>
+            <span><i class="bi bi-star-fill text-warning me-1"></i><span id="pd-rating"></span> rating</span>
+            <span><i class="bi bi-clock me-1"></i> Posted today</span>
+          </div>
+          <h2 id="pd-price" class="text-success mb-3" style="font-weight:800;"></h2>
+
+          <p id="pd-description" class="text-muted-2"></p>
+
+          <hr />
+
+          <h6 class="text-uppercase text-muted-2 small mb-3" style="letter-spacing:.08em;">Item details</h6>
+          <ul class="list-unstyled small mb-0">
+            <li class="d-flex justify-content-between py-1"><span class="text-muted-2">Condition</span><span>Like new</span></li>
+            <li class="d-flex justify-content-between py-1"><span class="text-muted-2">Pickup</span><span>On campus</span></li>
+            <li class="d-flex justify-content-between py-1"><span class="text-muted-2">Returns</span><span>Within 24 hrs</span></li>
+          </ul>
+
+          <div class="d-grid gap-2 mt-4">
+            <button id="pd-contact-btn" class="btn btn-primary btn-lg">
+              <i class="bi bi-chat-dots me-2"></i> Contact Seller
+            </button>
+            <button class="btn btn-outline-primary">
+              <i class="bi bi-heart me-2"></i> Save for later
+            </button>
+          </div>
+        </div>
+
+        <div class="seller-card">
+          <div class="seller-avatar" id="pd-seller-initial">A</div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2">
+              <strong id="pd-seller">Seller Name</strong>
+              <span class="verified-badge"><i class="bi bi-patch-check-fill"></i> Verified</span>
+            </div>
+            <div class="small text-muted-2">⭐ 4.9 · 28 trades · Replies in &lt; 1 hr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related -->
+    <section class="pt-5">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="h4 mb-0">More like this</h2>
+        <a href="{% url 'products' %}" class="small">View all <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-4" id="related-grid"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Contact seller modal -->
+<div class="modal fade" id="contactSellerModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:14px;border:1px solid var(--ck-border);">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Message the seller</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-0">
+        <form id="contact-seller-form" class="needs-validation" method="post" novalidate>
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label" for="cs-name">Your name</label>
+            <input type="text" id="cs-name" name="name" class="form-control" required minlength="2" />
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="cs-message">Message</label>
+            <textarea id="cs-message" name="message" class="form-control" rows="4" required minlength="5" placeholder="Hi! Is this still available? Could we meet at the library?"></textarea>
+            <div class="invalid-feedback">Add a short message (min 5 characters).</div>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

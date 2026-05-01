@@ -1,0 +1,56 @@
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <span class="brand-mark"><i class="bi bi-bag-check-fill"></i></span>
+          Campus<span style="color:var(--ck-primary);">Kart</span>
+        </div>
+        <p class="footer-tag">A trusted student-only marketplace where reuse meets community. Built by students, for students.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Discord"><i class="bi bi-discord"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Marketplace</h6>
+        <ul>
+          <li><a href="{% url 'products' %}">Browse</a></li>
+          <li><a href="{% url 'add_product' %}">Sell an item</a></li>
+          <li><a href="{% url 'add_product' %}">Rent an item</a></li>
+          <li><a href="{% url 'emergency' %}">Emergency</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Account</h6>
+        <ul>
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'register' %}">Sign up</a></li>
+          <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Legal</h6>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Safety</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CampusKart. All rights reserved.</span>
+      <span>Made with ♥ on campus.</span>
+    </div>
+  </div>
+</footer>
